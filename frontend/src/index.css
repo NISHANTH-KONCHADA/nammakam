@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+  --color-bubble-me: #d9fdd3;
+  --color-wallpaper: #efeae2;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #e7e5e4;
+  color: #1c1917;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Telugu glyphs are taller than Latin ones; a little more line height keeps vowel signs from colliding. */
+:lang(te) {
+  line-height: 1.6;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.typing-dot {
+  animation: typing 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none; }
+}
+
+/* Printing shows only the Passport document. */
+@page {
+  margin: 14mm 12mm;
+}
+
+@media print {
+  tr, dl { break-inside: avoid; }
+  html, body, #root { height: auto; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-root { position: static !important; overflow: visible !important; height: auto !important; }
+}
