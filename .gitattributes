@@ -1,0 +1,4 @@
+# Keep LF line endings on every platform so Windows checkouts do not rewrite files.
+* text=auto eol=lf
+*.mp3 binary
+*.png binary
