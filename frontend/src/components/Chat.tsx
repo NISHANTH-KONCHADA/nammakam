@@ -24,9 +24,9 @@ type Props = {
 function Typing() {
   return (
     <li className="flex" aria-label="నమ్మకం రాస్తోంది" role="status">
-      <div className="flex gap-1 rounded-lg bg-white px-3 py-3 shadow-sm">
+      <div className="flex gap-1.5 rounded-xl bg-white px-3.5 py-3 ring-1 ring-black/5">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="typing-dot size-2 rounded-full bg-stone-400" style={{ animationDelay: `${i * 0.15}s` }} />
+          <span key={i} className="typing-dot size-2 rounded-full bg-brand/60" style={{ animationDelay: `${i * 0.15}s` }} />
         ))}
       </div>
     </li>
@@ -44,12 +44,12 @@ export function Chat({ messages, sending, error, playQueue, onOpenPanel, onOpenP
 
   return (
     <section className="flex h-full flex-col overflow-hidden bg-wallpaper" aria-label="నమ్మకం చాట్">
-      <header className="flex items-center gap-3 bg-brand px-3 py-2.5 text-white">
-        <span className="grid size-10 place-items-center rounded-full bg-white/20 text-lg font-bold" aria-hidden lang="te">
+      <header className="flex items-center gap-3 bg-brand px-4 py-3 text-white">
+        <span className="grid size-10 place-items-center rounded-full border border-white/30 bg-brand-dark text-lg font-bold" aria-hidden lang="te">
           న
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="text-base font-semibold leading-tight" lang="te">
+          <h1 className="text-base font-semibold leading-tight tracking-[-0.01em]" lang="te">
             నమ్మకం
           </h1>
           <p className="truncate text-xs text-white/80" lang="te">
@@ -66,7 +66,7 @@ export function Chat({ messages, sending, error, playQueue, onOpenPanel, onOpenP
         </button>
       </header>
 
-      <ol className="flex-1 space-y-2 overflow-y-auto px-3 py-3" aria-live="polite">
+      <ol className="flex-1 space-y-2.5 overflow-y-auto px-3 py-3.5" aria-live="polite">
         {messages.map((message, i) => (
           <MessageBubble
             key={message.id}
@@ -83,7 +83,7 @@ export function Chat({ messages, sending, error, playQueue, onOpenPanel, onOpenP
       </ol>
 
       {error && (
-        <p className="bg-rose-100 px-3 py-1.5 text-center text-xs text-rose-900" role="alert" lang="te">
+        <p className="border-t border-kumkuma/20 bg-[#fbeee9] px-3 py-2 text-center text-xs font-medium text-kumkuma" role="alert" lang="te">
           {error}
         </p>
       )}

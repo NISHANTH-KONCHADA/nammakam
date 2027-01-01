@@ -4,32 +4,32 @@ import { inr } from "../lib/format";
 import type { Card, Rating, SchemeStatus, Verdict } from "../types";
 
 const VERDICT: Record<Verdict, { label: string; tone: string }> = {
-  go: { label: "ముందుకు వెళ్ళవచ్చు", tone: "bg-emerald-100 text-emerald-900" },
-  caution: { label: "జాగ్రత్తగా ఆలోచించండి", tone: "bg-amber-100 text-amber-900" },
-  wait: { label: "కొంత కాలం ఆగండి", tone: "bg-rose-100 text-rose-900" },
+  go: { label: "ముందుకు వెళ్ళవచ్చు", tone: "bg-bubble-me text-brand" },
+  caution: { label: "జాగ్రత్తగా ఆలోచించండి", tone: "bg-haldi-wash text-haldi" },
+  wait: { label: "కొంత కాలం ఆగండి", tone: "bg-[#fbeee9] text-kumkuma" },
 };
 const RATING: Record<Rating, string> = {
-  strong: "bg-emerald-100 text-emerald-900",
-  okay: "bg-amber-100 text-amber-900",
-  needs_work: "bg-rose-100 text-rose-900",
+  strong: "bg-bubble-me text-brand",
+  okay: "bg-haldi-wash text-haldi",
+  needs_work: "bg-[#fbeee9] text-kumkuma",
 };
 
 export function StatusIcon({ status }: { status: SchemeStatus }) {
   if (status === "eligible" || status === "done")
-    return <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-label="Fits" />;
-  if (status === "check") return <CircleHelp className="size-4 shrink-0 text-amber-600" aria-label="To check" />;
-  return <XCircle className="size-4 shrink-0 text-stone-500" aria-label="Does not fit" />;
+    return <CheckCircle2 className="size-4 shrink-0 text-brand" aria-label="Fits" />;
+  if (status === "check") return <CircleHelp className="size-4 shrink-0 text-haldi" aria-label="To check" />;
+  return <XCircle className="size-4 shrink-0 text-ink-muted/70" aria-label="Does not fit" />;
 }
 
 function Frame({ children }: { children: ReactNode }) {
-  return <div className="mt-2 rounded-lg border border-black/10 bg-white/70 p-2.5 text-[13px]">{children}</div>;
+  return <div className="mt-2 rounded-lg border border-rule bg-paper/90 p-2.5 text-[13px]">{children}</div>;
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[11px] text-stone-500">{label}</dt>
-      <dd className="font-semibold">{value}</dd>
+      <dt className="text-[11px] text-ink-muted">{label}</dt>
+      <dd className="font-semibold tabular-nums text-ink">{value}</dd>
     </div>
   );
 }
@@ -71,16 +71,16 @@ export function CardView({ card, onOpenPassport }: { card: Card; onOpenPassport:
         <button
           type="button"
           onClick={onOpenPassport}
-          className="mt-2 flex w-full items-center gap-3 rounded-lg border border-black/10 bg-white p-2.5 text-left hover:bg-stone-50"
+          className="mt-2 flex w-full items-center gap-3 rounded-lg border border-rule border-l-[3px] border-l-kumkuma bg-paper p-2.5 text-left transition hover:bg-paper-alt"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-md bg-rose-100 text-rose-700">
-            <FileText className="size-6" aria-hidden />
+          <span className="grid size-11 shrink-0 place-items-center rounded-md bg-paper-alt text-ink">
+            <FileText className="size-5" aria-hidden />
           </span>
           <span className="min-w-0">
-            <span className="block font-semibold">{card.title}</span>
-            <span className="block text-xs text-stone-500">{card.subtitle}</span>
+            <span className="block font-semibold text-ink">{card.title}</span>
+            <span className="block text-xs text-ink-muted">{card.subtitle}</span>
             {card.schemes.length > 0 && (
-              <span className="mt-0.5 block truncate text-xs text-emerald-700">{card.schemes.join(" • ")}</span>
+              <span className="mt-0.5 block truncate text-xs font-medium text-brand">{card.schemes.join(", ")}</span>
             )}
           </span>
         </button>
@@ -156,10 +156,10 @@ export function CardView({ card, onOpenPassport }: { card: Card; onOpenPassport:
               </div>
             </div>
           </div>
-          <p className="mt-1.5 text-stone-700">
+          <p className="mt-1.5 text-ink">
             {card.scheme} {inr(card.amount)} ({card.year}): {card.used_for}
           </p>
-          <p className="mt-0.5 text-[11px] font-medium text-amber-700">{card.sample_note}</p>
+          <p className="mt-0.5 text-[11px] font-medium text-haldi">{card.sample_note}</p>
           <p className="mt-2 rounded-md bg-bubble-me p-2">{card.intro}</p>
           <ShareLink href={card.share_url}>WhatsApp లో పంపండి</ShareLink>
           <p className="mt-2 font-semibold">{card.ask_head}</p>

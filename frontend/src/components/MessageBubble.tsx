@@ -17,19 +17,23 @@ type Props = {
 export function MessageBubble({ message, buttonsEnabled, autoPlay, onAudioDone, onButton, onOpenPassport }: Props) {
   const mine = message.role === "user";
   const manager = message.persona === "manager";
-  const tone = mine ? "bg-bubble-me" : manager ? "border-l-4 border-sky-600 bg-sky-50" : "bg-white";
+  const tone = mine
+    ? "bg-bubble-me text-ink ring-1 ring-brand/15"
+    : manager
+      ? "border-l-[3px] border-ink bg-[#eef2f6] text-ink ring-1 ring-ink/10"
+      : "bg-white text-ink ring-1 ring-black/6";
 
   return (
     <li className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
-      <div className={`max-w-[86%] rounded-lg px-2.5 pb-1 pt-2 text-[14.5px] shadow-sm ${tone}`} lang="te">
+      <div className={`max-w-[86%] rounded-xl px-3 pb-1.5 pt-2 text-[14.5px] ${tone}`} lang="te">
         {manager && (
-          <div className="mb-1 flex items-center gap-1 text-xs font-semibold text-sky-800">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink">
             <Landmark className="size-3.5" aria-hidden />
             బ్యాంక్ మేనేజర్
           </div>
         )}
         {mine && message.kind === "image" && message.media_url && (
-          <img src={message.media_url} alt="పంపిన ఫోటో" className="mb-1 max-h-56 rounded-md" />
+          <img src={message.media_url} alt="పంపిన ఫోటో" className="mb-1.5 max-h-56 rounded-md" />
         )}
         {mine && message.kind === "audio" && message.media_url && (
           <AudioPlayer src={message.media_url} label="మీ వాయిస్ మెసేజ్" />
@@ -45,17 +49,17 @@ export function MessageBubble({ message, buttonsEnabled, autoPlay, onAudioDone, 
           </div>
         )}
         {message.text && (
-          <p className={`whitespace-pre-wrap break-words ${mine && message.kind === "audio" ? "mt-1 text-[13px] text-stone-600" : ""}`}>
+          <p className={`whitespace-pre-wrap break-words ${mine && message.kind === "audio" ? "mt-1 text-[13px] text-ink-muted" : ""}`}>
             {message.text}
           </p>
         )}
         {message.cards.map((card, i) => (
           <CardView key={`${card.type}-${i}`} card={card} onOpenPassport={onOpenPassport} />
         ))}
-        <div className="mt-0.5 text-right text-[10.5px] text-stone-500">{clock(message.created_at)}</div>
+        <div className="mt-1 text-right text-[10.5px] tabular-nums text-ink-muted">{clock(message.created_at)}</div>
       </div>
       {message.buttons.length > 0 && (
-        <div className="mt-1 flex max-w-[86%] flex-wrap gap-1.5">
+        <div className="mt-1.5 flex max-w-[86%] flex-wrap gap-1.5">
           {message.buttons.map((button) => (
             <button
               key={button.action}
@@ -63,7 +67,7 @@ export function MessageBubble({ message, buttonsEnabled, autoPlay, onAudioDone, 
               disabled={!buttonsEnabled}
               onClick={() => onButton(button)}
               lang="te"
-              className="min-h-10 rounded-lg bg-white px-3.5 py-1.5 text-sm font-medium text-brand shadow-sm transition hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:text-stone-500 disabled:hover:bg-white"
+              className="min-h-10 rounded-lg border border-brand/25 bg-white px-3.5 py-1.5 text-sm font-medium text-brand transition hover:border-brand/60 hover:bg-bubble-me/60 focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:border-rule disabled:text-ink-muted/60 disabled:hover:bg-white"
             >
               {button.label}
             </button>

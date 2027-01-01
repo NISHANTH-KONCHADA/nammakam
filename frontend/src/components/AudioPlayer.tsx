@@ -60,10 +60,10 @@ export function AudioPlayer({ src, label, autoPlay = false, onDone }: Props) {
         )}
       </button>
       <div className="flex-1">
-        <div className="h-1.5 overflow-hidden rounded-full bg-black/10">
+        <div className="h-1.5 overflow-hidden rounded-full bg-ink/12">
           <div className="h-full bg-brand transition-[width]" style={{ width: `${known ? (position / duration) * 100 : 0}%` }} />
         </div>
-        <div className="mt-1 text-[11px] text-stone-500" aria-live="off">
+        <div className="mt-1 text-[11px] tabular-nums text-ink-muted" aria-live="off">
           {status === "error" ? "Audio unavailable" : known ? seconds(status === "idle" && !position ? duration : position) : "\u00a0"}
         </div>
       </div>

@@ -45,8 +45,8 @@ export function Composer({ disabled, onText, onButton, onVoice, onPhoto, onRecor
   };
 
   return (
-    <div className="border-t border-black/5 bg-stone-100 px-2 pb-2 pt-1.5">
-      <div className="mb-1.5 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="త్వరిత ఎంపికలు">
+    <div className="border-t border-rule bg-paper-alt px-2.5 pb-2.5 pt-2">
+      <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label="త్వరిత ఎంపికలు">
         {SHORTCUTS.map((s) => (
           <button
             key={s.action}
@@ -54,7 +54,7 @@ export function Composer({ disabled, onText, onButton, onVoice, onPhoto, onRecor
             disabled={disabled || recording}
             onClick={() => onButton(s)}
             lang="te"
-            className="shrink-0 rounded-full border border-brand/30 bg-white px-3 py-1.5 text-[13px] text-brand-dark hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50"
+            className="shrink-0 rounded-full border border-brand/25 bg-white px-2.5 py-1 text-[12.5px] font-medium text-brand hover:border-brand/60 hover:bg-bubble-me/60 focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50"
           >
             {s.label}
           </button>
@@ -62,20 +62,20 @@ export function Composer({ disabled, onText, onButton, onVoice, onPhoto, onRecor
       </div>
 
       {denied && (
-        <p className="mb-1 rounded bg-amber-100 px-2 py-1 text-xs text-amber-900" role="alert" lang="te">
+        <p className="mb-1.5 rounded border border-haldi/30 bg-haldi-wash px-2.5 py-1.5 text-xs text-haldi" role="alert" lang="te">
           మైక్ అనుమతి ఇవ్వలేదు. బ్రౌజర్ సెట్టింగ్స్‌లో మైక్రోఫోన్ అనుమతించండి, లేదా టైప్ చేయండి.
         </p>
       )}
 
       {recording ? (
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => stop(true)} aria-label="రికార్డింగ్ రద్దు చేయండి" className={`${ROUND} bg-white text-rose-600`}>
+          <button type="button" onClick={() => stop(true)} aria-label="రికార్డింగ్ రద్దు చేయండి" className={`${ROUND} border border-rule bg-white text-kumkuma`}>
             <Trash2 className="size-5" aria-hidden />
           </button>
-          <div className="flex h-12 flex-1 items-center gap-2 rounded-full bg-white px-4" role="status" lang="te">
-            <span className="size-2.5 animate-pulse rounded-full bg-rose-600" aria-hidden />
-            <span className="text-sm">మాట్లాడండి…</span>
-            <span className="ml-auto text-sm tabular-nums text-stone-500">
+          <div className="flex h-12 flex-1 items-center gap-2 rounded-full border border-kumkuma/30 bg-white px-4" role="status" lang="te">
+            <span className="size-2.5 animate-pulse rounded-full bg-kumkuma" aria-hidden />
+            <span className="text-sm font-medium text-ink">మాట్లాడండి…</span>
+            <span className="ml-auto text-sm tabular-nums text-ink-muted">
               {seconds(elapsed)} / {seconds(maxSeconds)}
             </span>
           </div>
@@ -96,7 +96,7 @@ export function Composer({ disabled, onText, onButton, onVoice, onPhoto, onRecor
               e.target.value = "";
             }}
           />
-          <button type="button" disabled={disabled} onClick={() => photo.current?.click()} aria-label="బిల్లు ఫోటో పంపండి" className={`${ROUND} bg-white text-stone-600 hover:bg-stone-50`}>
+          <button type="button" disabled={disabled} onClick={() => photo.current?.click()} aria-label="బిల్లు ఫోటో పంపండి" className={`${ROUND} border border-rule bg-white text-ink-muted hover:text-ink`}>
             <Camera className="size-5" aria-hidden />
           </button>
           <input
@@ -106,7 +106,7 @@ export function Composer({ disabled, onText, onButton, onVoice, onPhoto, onRecor
             aria-label="మెసేజ్"
             lang="te"
             maxLength={2000}
-            className="h-12 min-w-0 flex-1 rounded-full bg-white px-4 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="h-12 min-w-0 flex-1 rounded-full border border-rule bg-white px-4 text-[15px] text-ink outline-none placeholder:text-ink-muted/75 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20"
           />
           {text.trim() ? (
             <button type="submit" disabled={disabled} aria-label="పంపండి" className={`${ROUND} bg-brand text-white hover:bg-brand-dark`}>
