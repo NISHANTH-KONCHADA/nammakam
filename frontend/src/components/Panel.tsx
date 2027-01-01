@@ -33,18 +33,18 @@ type Props = {
 /** What Nammakam has built from her words: for the helper, the banker and the judges. */
 export function Panel({ uid, tab, onTab, overview, health, revision, busy, onClose, onDeleteEntry, onLoadDemo, onDeleteAll }: Props) {
   return (
-    <section lang="en" className="print-root flex h-full flex-col overflow-hidden bg-stone-50" aria-label="Records built from the conversation">
-      <header className="no-print flex items-center gap-2 border-b border-stone-200 bg-white px-4 py-2.5">
+    <section lang="en" className="print-root flex h-full flex-col overflow-hidden bg-paper" aria-label="Records built from the conversation">
+      <header className="no-print flex items-center gap-3 border-b border-rule bg-paper-alt px-5 py-3">
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold">Built from her voice</h2>
-          <p className="truncate text-xs text-stone-500">Everything here was created by talking. Nothing was typed into a form.</p>
+          <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-ink">Account book</h2>
+          <p className="truncate text-xs text-ink-muted">Every figure here comes straight from her voice notes, checked in code.</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close panel" className="grid size-9 place-items-center rounded-full hover:bg-stone-100 lg:hidden">
+        <button type="button" onClick={onClose} aria-label="Close panel" className="grid size-9 place-items-center rounded-md text-ink hover:bg-black/5 lg:hidden">
           <X className="size-5" aria-hidden />
         </button>
       </header>
 
-      <div className="no-print flex border-b border-stone-200 bg-white px-2" role="tablist" aria-label="Records">
+      <div className="no-print flex border-b border-rule bg-paper px-3" role="tablist" aria-label="Records">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -55,25 +55,25 @@ export function Panel({ uid, tab, onTab, overview, health, revision, busy, onClo
             aria-controls="panel-body"
             onClick={() => onTab(t.id)}
             className={`flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-sm transition focus-visible:outline-2 focus-visible:outline-brand ${
-              tab === t.id ? "border-brand font-semibold text-brand" : "border-transparent text-stone-600 hover:text-stone-900"
+              tab === t.id ? "border-ink font-semibold text-ink" : "border-transparent text-ink-muted hover:text-ink"
             }`}
           >
             {t.icon}
             <span>{t.label}</span>
-            <span className="hidden text-xs text-stone-500 sm:inline" lang="te">
+            <span className="hidden text-xs text-ink-muted sm:inline" lang="te">
               {t.te}
             </span>
           </button>
         ))}
       </div>
 
-      <div id="panel-body" role="tabpanel" aria-labelledby={`tab-${tab}`} className="print-root flex-1 overflow-y-auto p-4">
+      <div id="panel-body" role="tabpanel" aria-labelledby={`tab-${tab}`} className="print-root flex-1 overflow-y-auto px-5 py-5">
         {tab === "passport" ? (
-          <PassportView uid={uid} revision={revision} />
+          <PassportView uid={uid} revision={revision} busy={busy} onLoadDemo={onLoadDemo} />
         ) : !overview ? (
-          <p className="text-sm text-stone-500">Loading…</p>
+          <p className="text-sm text-ink-muted">Loading records…</p>
         ) : tab === "ledger" ? (
-          <LedgerTab overview={overview} onDelete={onDeleteEntry} />
+          <LedgerTab overview={overview} busy={busy} onLoadDemo={onLoadDemo} onDelete={onDeleteEntry} />
         ) : tab === "insights" ? (
           <InsightsTab overview={overview} />
         ) : (

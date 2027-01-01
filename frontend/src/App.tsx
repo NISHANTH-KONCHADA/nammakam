@@ -1,3 +1,4 @@
+import { RefreshCw, WifiOff } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Chat } from "./components/Chat";
 import { Panel, type Tab } from "./components/Panel";
@@ -53,9 +54,8 @@ export default function App() {
     }
   }, []);
 
-  useEffect(() => {
-    if (started.current) return; // React StrictMode runs effects twice in development
-    started.current = true;
+  const connect = useCallback(() => {
+    setError(null);
     openConversation()
       .then(({ uid: id, messages: history }) => {
         setUid(id);
@@ -65,6 +65,12 @@ export default function App() {
       .catch(() => setError(CONNECTION_ERROR));
     api.health().then(setHealth, () => undefined);
   }, [refresh]);
+
+  useEffect(() => {
+    if (started.current) return; // React StrictMode runs effects twice in development
+    started.current = true;
+    connect();
+  }, [connect]);
 
   const send = useCallback(
     async (out: Outgoing, preview: Preview) => {
@@ -145,8 +151,8 @@ export default function App() {
   };
 
   return (
-    <div className="mx-auto flex h-full max-w-[1500px] gap-4 lg:p-4 print:block print:h-auto print:p-0">
-      <div className="no-print h-full w-full shrink-0 overflow-hidden lg:w-[410px] lg:rounded-2xl lg:shadow-xl">
+    <div className="mx-auto flex h-full max-w-[1520px] gap-4 lg:p-4 print:block print:h-auto print:p-0">
+      <div className="no-print h-full w-full shrink-0 overflow-hidden lg:w-[416px] lg:rounded-2xl lg:ring-1 lg:ring-black/10 lg:shadow-[0_12px_32px_-16px_rgba(27,42,65,0.28)]">
         <Chat
           messages={messages}
           sending={sending}
@@ -163,8 +169,8 @@ export default function App() {
         />
       </div>
       {/* Paper is narrower than the lg breakpoint, so the panel must be shown for print explicitly. */}
-      <div className={`print-root min-w-0 flex-1 overflow-hidden lg:static lg:block lg:rounded-2xl lg:shadow-xl print:block ${panelOpen ? "fixed inset-0 z-10" : "hidden"}`}>
-        {uid && (
+      <div className={`print-root min-w-0 flex-1 overflow-hidden lg:static lg:block lg:rounded-lg lg:border lg:border-rule lg:bg-paper print:block ${panelOpen ? "fixed inset-0 z-10" : "hidden"}`}>
+        {uid ? (
           <Panel
             uid={uid}
             tab={tab}
@@ -178,6 +184,24 @@ export default function App() {
             onLoadDemo={onLoadDemo}
             onDeleteAll={onDeleteAll}
           />
+        ) : error ? (
+          <div className="flex h-full flex-col items-center justify-center bg-paper p-6 text-center">
+            <WifiOff className="mb-3 size-8 text-kumkuma" aria-hidden />
+            <h2 className="text-base font-semibold tracking-[-0.01em] text-ink">Cannot reach the Nammakam server</h2>
+            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-ink-muted">
+              Make sure the FastAPI backend is running on port 8787 and not blocked by another app, then try again.
+            </p>
+            <button
+              type="button"
+              onClick={connect}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <RefreshCw className="size-4" aria-hidden />
+              Retry connection
+            </button>
+          </div>
+        ) : (
+          <div className="flex h-full items-center justify-center bg-paper text-sm text-ink-muted">Connecting to Nammakam…</div>
         )}
       </div>
     </div>

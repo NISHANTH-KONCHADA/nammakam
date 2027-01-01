@@ -19,19 +19,19 @@ export function TrustTab({ overview, health, busy, onLoadDemo, onDeleteAll }: Pr
   return (
     <>
       <Section title="Number guard, this conversation" hint="Replies written by the AI and how many passed the number check.">
-        <div className="grid grid-cols-3 gap-2">
-          <Metric label="Passed first time" value={String(g.phrase_ok ?? 0)} tone="text-emerald-700" />
-          <Metric label="Rewritten" value={String(g.phrase_rewritten ?? 0)} tone="text-amber-700" />
-          <Metric label="Replaced by template" value={String(g.phrase_fallback ?? 0)} tone="text-rose-700" />
+        <div className="grid grid-cols-3 gap-4 py-1">
+          <Metric label="Passed first time" value={String(g.phrase_ok ?? 0)} tone="text-brand" />
+          <Metric label="Rewritten" value={String(g.phrase_rewritten ?? 0)} tone="text-haldi" />
+          <Metric label="Replaced by template" value={String(g.phrase_fallback ?? 0)} tone="text-kumkuma" />
         </div>
       </Section>
 
       <Section title="How Nammakam stays trustworthy">
-        <ul className="space-y-2">
+        <ul className="divide-y divide-rule/70 border-y border-rule bg-white">
           {PRINCIPLES.map(([title, body]) => (
-            <li key={title} className="rounded-lg border border-stone-200 bg-white p-3">
-              <p className="text-sm font-semibold">{title}</p>
-              <p className="mt-0.5 text-sm text-stone-600">{body}</p>
+            <li key={title} className="px-3.5 py-3">
+              <p className="text-sm font-semibold text-ink">{title}</p>
+              <p className="mt-0.5 max-w-[68ch] text-sm leading-relaxed text-ink-muted">{body}</p>
             </li>
           ))}
         </ul>
@@ -39,13 +39,13 @@ export function TrustTab({ overview, health, busy, onLoadDemo, onDeleteAll }: Pr
 
       <Section title="Consent log" hint="Each time she was asked before her details were shared.">
         {overview.consents.length === 0 ? (
-          <p className="text-sm text-stone-500">Nothing has been shared with anyone.</p>
+          <p className="text-sm text-ink-muted">Nothing has been shared with anyone.</p>
         ) : (
-          <ul className="space-y-1 text-sm">
-            {overview.consents.map((c) => (
-              <li key={c.created_at} className="flex justify-between rounded border border-stone-200 bg-white px-3 py-1.5">
-                <span>{c.purpose.replaceAll("_", " ")}</span>
-                <span className={c.granted ? "font-medium text-emerald-700" : "font-medium text-stone-500"}>{c.granted ? "Agreed" : "Declined"}</span>
+          <ul className="divide-y divide-rule/70 border-y border-rule bg-white text-sm">
+            {overview.consents.map((c, i) => (
+              <li key={`${c.created_at}-${i}`} className="flex justify-between px-3.5 py-2">
+                <span className="text-ink">{c.purpose.replaceAll("_", " ")}</span>
+                <span className={c.granted ? "font-medium text-brand" : "font-medium text-ink-muted"}>{c.granted ? "Agreed" : "Declined"}</span>
               </li>
             ))}
           </ul>
@@ -54,26 +54,26 @@ export function TrustTab({ overview, health, busy, onLoadDemo, onDeleteAll }: Pr
 
       {health && (
         <Section title="AI services in use">
-          <dl className="grid grid-cols-[8rem_1fr] gap-y-1 text-sm">
-            <dt className="text-stone-500">Speech to text</dt>
-            <dd>Sarvam {health.stt_model}</dd>
-            <dt className="text-stone-500">Text to speech</dt>
-            <dd>Sarvam {health.tts_model}</dd>
-            <dt className="text-stone-500">Understanding and writing</dt>
-            <dd>{health.fast_models.join(" → ")}</dd>
-            <dt className="text-stone-500">Bill photos</dt>
-            <dd>{health.smart_models.join(" → ")}</dd>
+          <dl className="grid grid-cols-[11rem_1fr] gap-y-1.5 border-y border-rule bg-white px-3.5 py-3 text-sm">
+            <dt className="text-ink-muted">Speech to text</dt>
+            <dd className="text-ink">Sarvam {health.stt_model}</dd>
+            <dt className="text-ink-muted">Text to speech</dt>
+            <dd className="text-ink">Sarvam {health.tts_model}</dd>
+            <dt className="text-ink-muted">Understanding and writing</dt>
+            <dd className="text-ink">{health.fast_models.join(", ")}</dd>
+            <dt className="text-ink-muted">Bill photos</dt>
+            <dd className="text-ink">{health.smart_models.join(", ")}</dd>
           </dl>
         </Section>
       )}
 
       <Section title="Her data" hint="Sample data is invented and labelled as such. Deleting removes messages, voice notes, photos, records and profile.">
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={busy} onClick={onLoadDemo} className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium hover:bg-stone-50 disabled:opacity-50">
+          <button type="button" disabled={busy} onClick={onLoadDemo} className="inline-flex items-center gap-1.5 rounded-md border border-ink/25 bg-white px-3.5 py-2 text-sm font-medium text-ink hover:bg-paper-alt disabled:opacity-50">
             <Database className="size-4" aria-hidden />
             Load sample data (Lakshmi, 6 weeks)
           </button>
-          <button type="button" disabled={busy} onClick={onDeleteAll} className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50">
+          <button type="button" disabled={busy} onClick={onDeleteAll} className="inline-flex items-center gap-1.5 rounded-md border border-kumkuma/40 bg-white px-3.5 py-2 text-sm font-medium text-kumkuma hover:bg-[#fbeee9] disabled:opacity-50">
             <Trash2 className="size-4" aria-hidden />
             Delete all data
           </button>

@@ -20,20 +20,20 @@ export function InsightsTab({ overview }: { overview: Overview }) {
             : `Only ${stats.span_days} days of records so far, so treat these 30-day averages as rough.`
         }
       >
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-4 py-1">
           <Metric label="Income" value={inr(stats.monthly_income)} />
-          <Metric label="Expenses" value={inr(stats.monthly_expense)} />
-          <Metric label="Left over" value={inr(stats.monthly_surplus)} tone={stats.monthly_surplus < 0 ? "text-rose-700" : "text-emerald-700"} />
+          <Metric label="Expenses" value={inr(stats.monthly_expense)} tone="text-kumkuma" />
+          <Metric label="Left over" value={inr(stats.monthly_surplus)} tone={stats.monthly_surplus < 0 ? "text-kumkuma" : "text-brand"} />
         </div>
       </Section>
 
-      <Section title="Profit on each product" hint="Selling price minus the making cost she described. Arithmetic is done in code, not by the AI.">
+      <Section title="Profit on each product" hint="Selling price minus the making cost she described. Arithmetic runs in code, not in the model.">
         {products.length === 0 ? (
           <Empty>No products recorded yet.</Empty>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
+          <div className="overflow-x-auto border-y border-rule bg-white">
             <table className="w-full text-sm">
-              <thead className="border-b border-stone-200 bg-stone-50">
+              <thead className="border-b border-rule bg-paper-alt">
                 <tr>
                   <th className={TH}>Product</th>
                   <th className={`${TH} text-right`}>Price</th>
@@ -42,25 +42,25 @@ export function InsightsTab({ overview }: { overview: Overview }) {
                   <th className={`${TH} text-right`}>Sold</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-rule/70">
                 {products.map((p) => (
-                  <tr key={p.name} className="border-b border-stone-100 last:border-0">
+                  <tr key={p.name}>
                     <td className={TD}>
-                      <span lang="te">{p.name}</span>
+                      <span lang="te" className="font-medium text-ink">{p.name}</span>
                       {p.suggested_price != null && (
-                        <span className="block text-xs font-medium text-rose-700">
+                        <span className="mt-0.5 block text-xs font-medium text-kumkuma">
                           Raise to {inr(p.suggested_price)} (+{inr(p.raise_by)})
                         </span>
                       )}
                       {p.components.length > 0 && (
-                        <span className="block text-xs text-stone-500" lang="te">
+                        <span className="mt-0.5 block text-xs text-ink-muted" lang="te">
                           {p.components.map((c) => `${c.name} ${inr(c.cost)}`).join(" + ")}
                         </span>
                       )}
                     </td>
                     <td className={`${TD} text-right tabular-nums`}>{inr(p.price)}</td>
-                    <td className={`${TD} text-right tabular-nums`}>{p.unit_cost == null ? <span className="text-xs text-stone-500">not told yet</span> : inr(p.unit_cost)}</td>
-                    <td className={`${TD} text-right font-semibold tabular-nums ${p.margin != null && p.margin < 0 ? "text-rose-700" : "text-emerald-700"}`}>
+                    <td className={`${TD} text-right tabular-nums`}>{p.unit_cost == null ? <span className="text-xs text-ink-muted">not told yet</span> : inr(p.unit_cost)}</td>
+                    <td className={`${TD} text-right font-semibold tabular-nums ${p.margin != null && p.margin < 0 ? "text-kumkuma" : "text-brand"}`}>
                       {p.margin == null ? "—" : inr(p.margin)}
                     </td>
                     <td className={`${TD} text-right tabular-nums`}>{p.units_sold}</td>
@@ -72,17 +72,17 @@ export function InsightsTab({ overview }: { overview: Overview }) {
         )}
       </Section>
 
-      <Section title="Money owed to her (baaki)" hint={due ? `${inr(due)} in total. Dues older than ${OVERDUE_DAYS} days are highlighted.` : undefined}>
+      <Section title="Money owed to her (baaki)" hint={due ? `${inr(due)} in total. Dues older than ${OVERDUE_DAYS} days are highlighted in red ink.` : undefined}>
         {receivables.length === 0 ? (
           <Empty>Nobody owes her money right now.</Empty>
         ) : (
-          <ul className="divide-y divide-stone-100 rounded-lg border border-stone-200 bg-white text-sm">
+          <ul className="divide-y divide-rule/70 border-y border-rule bg-white text-sm">
             {receivables.map((r) => (
-              <li key={r.name} className="flex items-center justify-between px-3 py-2">
-                <span lang="te">{r.name === "?" ? "Name not given" : r.name}</span>
-                <span className="flex items-center gap-3">
-                  <span className={`text-xs ${r.days >= OVERDUE_DAYS ? "font-semibold text-rose-700" : "text-stone-500"}`}>{r.days} days</span>
-                  <span className="font-semibold tabular-nums">{inr(r.amount)}</span>
+              <li key={r.name} className="flex items-center justify-between px-3 py-2.5">
+                <span lang="te" className="font-medium text-ink">{r.name === "?" ? "Name not given" : r.name}</span>
+                <span className="flex items-center gap-4">
+                  <span className={`text-xs tabular-nums ${r.days >= OVERDUE_DAYS ? "font-semibold text-kumkuma" : "text-ink-muted"}`}>{r.days} days</span>
+                  <span className="font-semibold tabular-nums text-ink">{inr(r.amount)}</span>
                 </span>
               </li>
             ))}
