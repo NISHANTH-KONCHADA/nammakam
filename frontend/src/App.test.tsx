@@ -22,7 +22,12 @@ function serve(history: Message[] = [GREETING]) {
   };
 }
 
-const reply = (text: string, ...bots: Message[]): SendResult => ({ user_message: user("u-msg", text), bot_messages: bots, reset: false });
+let seq = 0;
+const reply = (text: string, ...bots: Message[]): SendResult => ({
+  user_message: user(`u-msg-${++seq}`, text),
+  bot_messages: bots.map((b) => ({ ...b, id: `${b.id}-${++seq}` })),
+  reset: false,
+});
 
 beforeEach(() => {
   sent = [];
