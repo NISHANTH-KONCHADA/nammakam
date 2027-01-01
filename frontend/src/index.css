@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #0f766e;
-  --color-brand-dark: #115e59;
-  --color-bubble-me: #d9fdd3;
-  --color-wallpaper: #efeae2;
+  --font-sans: "IBM Plex Sans", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #14533c;
+  --color-brand-dark: #0e3d2c;
+  --color-ink: #1b2a41;
+  --color-ink-muted: #526071;
+  --color-paper: #f9f8f4;
+  --color-paper-alt: #f0efe8;
+  --color-desk: #dfe3de;
+  --color-rule: #d5d7cc;
+  --color-kumkuma: #a63429;
+  --color-haldi: #9a6510;
+  --color-haldi-wash: #fcf4df;
+  --color-bubble-me: #e1f1e6;
+  --color-wallpaper: #e8ece7;
 }
 
 html,
@@ -16,20 +25,29 @@ body,
 
 body {
   margin: 0;
-  background: #e7e5e4;
-  color: #1c1917;
+  background: var(--color-desk);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
 }
 
-/* Telugu glyphs are taller than Latin ones; a little more line height keeps vowel signs from colliding. */
+/* Telugu glyphs are taller than Latin ones; extra line height keeps vowel signs clear. */
 :lang(te) {
-  line-height: 1.6;
+  line-height: 1.62;
+}
+
+/* Signature khata passbook rule for the printable Passport masthead. */
+.passport-masthead {
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 3px double var(--color-ink);
+  border-left: 4px solid var(--color-kumkuma);
+  padding: 0.9rem 0 0.85rem 1rem;
 }
 
 @keyframes typing {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-  30% { transform: translateY(-4px); opacity: 1; }
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
 }
 
 .typing-dot {
@@ -40,7 +58,7 @@ body {
   .typing-dot { animation: none; }
 }
 
-/* Printing shows only the Passport document. */
+/* Printing shows only the Passport document on crisp white paper. */
 @page {
   margin: 14mm 12mm;
 }
@@ -48,7 +66,7 @@ body {
 @media print {
   tr, dl { break-inside: avoid; }
   html, body, #root { height: auto; }
-  body { background: #fff; }
+  body { background: #fff; color: #1b2a41; }
   .no-print { display: none !important; }
-  .print-root { position: static !important; overflow: visible !important; height: auto !important; }
+  .print-root { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; border: 0 !important; box-shadow: none !important; }
 }
